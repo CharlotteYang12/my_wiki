@@ -1,4 +1,4 @@
-> SFT 会把模型概率直接拉向真值 / 专家数据分布，但这个目标既不一定准确，也容易造成训练不稳定。GFT 的做法是把 GT、更大模型输出和模型自己的输出混成一组 response，再用类似 GRPO 的组内 advantage 来更新模型。
+> GFT 把 SFT、distillation 和 self-sampling 放进一个 group-wise reward fine-tuning 框架：把 GT、更大模型输出和模型自己的输出混成一组 response，用组内标准化 advantage 提供更密的对比信号，并用 Dynamic Coefficient Rectification 限制低概率 token 的更新幅度。
 
 # 论文概览
 
@@ -13,10 +13,6 @@
 - GitHub：<https://github.com/ZJU-OmniAI/GFT>
 - Hugging Face Paper：<https://huggingface.co/papers/2604.14258>
 - 版本日期：2026-04，PDF 中标注 arXiv v3 为 2026-05-02
-
-一句话总结：
-
-> GFT 把 SFT、distillation 和 self-sampling 放进一个 group-wise reward fine-tuning 框架，用组内标准化 advantage 提供更密的对比信号，并用 Dynamic Coefficient Rectification 限制低概率 token 的更新幅度，让模型既能吸收新知识，又不把策略压成低熵、难以继续 RL 的窄分布。
 
 # 背景：SFT 和 RL 的后训练矛盾
 
@@ -401,9 +397,9 @@ GFT 不是想替代所有 RL，而是想解决 `SFT -> RL` 的交接问题。
 | DFT / ASFT / PSFT | 对 SFT 梯度或信任域做稳定化 | 减少部分梯度问题 | 仍偏单轨迹或外部示范驱动 |
 | GFT | hybrid group + normalized advantage + DCR | 同时兼顾知识注入、对比 reward、稳定更新 | 需要构造 response group，主要在数学验证 |
 
-GFT 和 [[sft_rl]] 里的分布视角可以接起来看：
+GFT 和 [[training-sft_rl]] 里的分布视角可以接起来看：
 
-- [[sft_rl]] 强调 SFT、RL、OPD 本质都是在重塑输出分布；
+- [[training-sft_rl]] 强调 SFT、RL、OPD 本质都是在重塑输出分布；
 - GFT 进一步把 SFT 梯度写成 policy gradient 的特殊情形，解释为什么它容易把分布拉得太硬；
 - GFT 的 group advantage 让 SFT 更像“带 reward 的多轨迹后训练”，DCR 则控制分布改写的力度。
 
@@ -424,14 +420,7 @@ GFT 的价值在于，它把“SFT 为什么会伤害泛化和 RL 兼容性”�
 
 对应地，GFT 用 GAL 让模型在一组 response 中学习相对好坏，用 DCR 把极端 token 更新限制住。这样它既不像纯 SFT 那样只盯一条示范，也不像直接 RL 那样完全依赖昂贵的在线探索，而是成为 SFT 和 GRPO 之间一个更稳定、更保留探索空间的后训练阶段。
 
-## 附录：PDF 解析与图表抽取自检
-
-- PDF 已成功读取：标题、作者、摘要、章节结构、公式、Figure 和 Table 均可解析。
-- 已抽取关键图表：Fig.1、Fig.2、Table 1、Table 2、Fig.3、Fig.4、Table 3、Fig.5、Table 4、Table 5、Fig.6。
-- 使用图片裁剪的复杂图表：SFT/GRPO synergy、GFT 方法框架、主结果表、消融、RL 兼容性、遗忘 KL、多样性和超参数分析。
-- 已检索 arXiv、GitHub 和 Hugging Face Paper 页面。
-
 ## 索引信息
 
-> 类别：论文笔记 / 大模型后训练 / SFT / RL / Reward Fine-Tuning  
+> 类别：论文笔记 / 强化学习 / 大模型 / SFT / Reward Fine-Tuning  
 > 索引标签：#GFT #SFT #RL #GRPO #RewardFineTuning #GroupAdvantage #DCR #PostTraining #CatastrophicForgetting #PolicyGradient

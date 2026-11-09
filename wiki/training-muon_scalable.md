@@ -1,4 +1,4 @@
-> 这篇报告回答的是“Muon 能不能真的用于大规模 LLM 训练”。Moonshot 的结论是：原始 Muon 不能裸用，但加入 weight decay、校准不同矩阵形状的 update RMS，并做 ZeRO-1 风格分布式实现后，Muon 可以训练 3B/16B MoE 的 Moonlight，并在 scaling law 上显示约 2 倍 AdamW compute efficiency。
+> Moonshot 这篇报告回答“Muon 能不能真的用于大规模 LLM 训练”：原始 Muon 不能裸用，但加入 weight decay、update RMS 校准和 ZeRO-1 风格分布式实现后，可以复用 AdamW 超参训练 Moonlight 3B/16B MoE，并在 scaling law 上显示约 2 倍 AdamW compute efficiency。
 
 # 论文概览
 
@@ -12,10 +12,6 @@
 - arXiv：<https://arxiv.org/abs/2502.16982>
 - Keller Jordan Muon blog：<https://kellerjordan.github.io/posts/muon/>
 - 版本日期：2025-02-24
-
-一句话总结：
-
-> 论文把 Muon 从小模型 speedrun 扩展到 LLM 预训练：通过 weight decay、per-parameter update scale 和 Distributed Muon，直接复用 AdamW 超参，在 compute-optimal scaling law 下达到 AdamW 同等 loss 只需约 52% FLOPs，并训练出 Moonlight 3B/16B MoE。
 
 # 背景：为什么要证明 Muon 可扩展
 
@@ -430,13 +426,6 @@ $$
 4. scaling law 和 Moonlight 证明 Muon 在 LLM 预训练中可以带来实际 compute efficiency。
 
 但它回答的是工程可扩展性，不是最终理论解释。Muon 为什么好，还需要结合 [[training-muon_not_special]] 里的机制反思一起看。
-
-## 附录：PDF 解析与图表抽取自检
-
-- PDF 已成功读取：标题、作者、摘要、方法、scaling law、Moonlight 实验、SVD entropy 和 SFT ablation 均可解析。
-- 已抽取关键图表：Fig.1、Fig.2、Fig.3、Fig.4。
-- 使用图片裁剪的复杂图表：scaling frontier、weight decay 曲线、scaling law、SVD entropy。
-- 已检索 arXiv 和 Keller Jordan Muon blog。
 
 ## 索引信息
 

@@ -1,4 +1,4 @@
-> QGF 的核心思想是：不要在训练时把 flow policy 硬接到 RL actor-critic 里优化，而是先用稳定的 BC / flow matching 训练一个行为策略，再在测试时用 critic gradient 引导 denoising 过程，让同一个 flow policy 生成更高价值的动作。
+> QGF ：用稳定的 BC / flow matching 训练行为策略，再在测试时把 Q 函数梯度加到 denoising velocity 上，让同一个 flow policy 朝高价值动作移动。并且解决了训练不稳定的问题。
 
 # 论文概览
 
@@ -13,11 +13,6 @@
 - arXiv HTML：<https://arxiv.org/html/2606.11087>
 - GitHub：<https://github.com/zhouzypaul/qgf>
 - Project / OpenReview / Conference：未找到公开项目信息或正式接收信息。
-
-一句话总结：
-
-> 这篇论文提出 QGF（Q-Guided Flow）：在推理时把 Q 函数梯度加到 flow policy 的 denoising velocity 上，从而不用重新训练 actor，也能让 BC flow policy 朝高价值动作移动。
-
 
 # 背景：为什么 flow policy 做 RL 很难？
 
@@ -432,15 +427,7 @@ QGF 的关键技术点是：不要在 noisy action 上问 Q，也不要完整 BP
 
 实验上，QGF 超过已有 test-time 方法，接近甚至略优于强 train-time baseline，并且在更难任务、更大模型、更好 critic 下表现更有优势。这让它成为机器人 flow / diffusion action head 做 RL policy improvement 的一个很实用方向。
 
-## 附录：PDF 解析与图表抽取自检
-
-- PDF 已成功读取：标题、作者、摘要、章节结构、公式、Figure、Algorithm 均可解析。
-- 已抽取关键图表：Fig.1、Fig.2、Fig.3、Algorithm 1、Fig.4、Fig.5、Fig.6、Fig.7、Fig.8、Fig.9、Fig.10。
-- 使用图片裁剪的复杂图表：方法总览、toy guidance、梯度稳定性、主结果、BFN 对比、hard task 结果、model scaling、critic 对比。
-- 公式已用 MathJax 形式重写，避免直接复制 PDF 乱码公式。
-- 已检索 arXiv 和 GitHub；未找到明确公开接收信息。
-
 ## 索引信息
 
-> 类别：论文笔记 / Offline RL / Flow Policy / Test-Time Compute / Robot Policy  
+> 类别：论文笔记 / 强化学习 / Offline RL / Flow Policy / Test-Time Compute  
 > 索引标签：#QGF #FlowPolicy #DiffusionPolicy #OfflineRL #TestTimeCompute #ValueGuidance #RobotLearning #VLA

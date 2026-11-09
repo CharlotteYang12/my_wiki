@@ -1,4 +1,4 @@
-> 这篇论文的核心反直觉结论是：Muon 的效果不主要来自“精确的谱几何”或 LMO 理论。Freon 显示最优更新常落在非 norm 的 quasi-norm 区间，Kaon 甚至把奇异值替换成随机噪声也能接近 Muon；真正关键的是更新方向和 batch gradient 的 alignment、descent potential，以及学习率是否能吃到这个方向的下降潜力。
+> Muon 的效果不主要来自“精确的谱几何”或 LMO 理论：Freon 显示最优更新常落在非 norm 的 quasi-norm 区间，Kaon 甚至把奇异值替换成随机噪声也能接近 Muon；更可靠的解释是更新方向和 batch gradient 的 alignment、descent potential，以及学习率能否吃到这个下降潜力。
 
 # 论文概览
 
@@ -14,10 +14,6 @@
 - SciRate：<https://scirate.com/arxiv/2605.11181>
 - Keller Jordan Muon blog：<https://kellerjordan.github.io/posts/muon/>
 - 版本日期：2026-05-11
-
-一句话总结：
-
-> 作者用 Freon 和 Kaon 两组反例挑战 Muon 的几何解释：如果 quasi-norm 区间和随机谱都能表现接近 Muon，那么“精确匹配某个谱 norm 的 LMO”就不是主要原因；更可靠的解释是谱更新在局部牺牲部分 alignment，换取更大的 descent potential，并且让可用学习率更稳定。
 
 # 背景：Muon 的主流解释
 
@@ -204,13 +200,6 @@ Fig.6 展示不同训练阶段的 $(c,\eta)$ loss change 网格。结论是：
 Freon 说明：好更新可以落在 LMO 理论之外。  
 Kaon 说明：随机谱也能接近 Muon，精确几何不是必要条件。  
 alignment / descent potential 说明：收益可能来自局部下降和步长稳定性，而不是优雅的全局几何解释。
-
-## 附录：PDF 解析与图表抽取自检
-
-- PDF 已成功读取：标题、作者、摘要、章节结构、公式、Figure、Algorithm 和 Theorem 均可解析。
-- 已抽取关键图表：Fig.1、Fig.2、Fig.3、Fig.4、Fig.5、Fig.6。
-- 使用图片裁剪的复杂图表：谱变换对比、NanoGPT 学习率/曲线、WikiText-2 优化器对比、随机特征模型、GPT-2 loss change landscape。
-- 已检索 arXiv、arXiv HTML、SciRate 和 Keller Jordan Muon blog。
 
 ## 索引信息
 

@@ -1,6 +1,6 @@
-> TEMPO 的核心是把大推理模型的 test-time training 写成一个 EM 过程：未标注测试题上的“答案是否正确”是隐变量，critic calibration 是 E-step，用少量标注数据重新校准正确性后验；policy refinement 是 M-step，用 critic 给未标注题生成的回答打分并更新策略。这样可以避免纯 self-rewarding TTT 的 reward drift 和 diversity collapse。
+> TEMPO 把大推理模型的 test-time training 写成“标注集校准 critic + 未标注测试题更新 policy”的 EM 式循环，用 critic calibration 抑制 self-reward drift 和 diversity collapse，把额外 test-time compute 转化成持续收益。
 
-# 论文概览
+# 论文概览 
 
 论文：**TEMPO: Scaling Test-time Training for Large Reasoning Models**  
 作者：Qingyang Zhang, Xinke Kong, Haitao Wu, Qinghua Hu, Minghao Wu, Baosong Yang, Yu Cheng, Yun Luo, Ganqu Cui, Changqing Zhang  
@@ -14,10 +14,6 @@
 - Project Page：<https://qingyangzhang.github.io/tempo-homepage/>
 - GitHub：<https://github.com/QingyangZhang/TEMPO>
 - 版本日期：2026-04-21 / PDF 日期 2026-04-22
-
-一句话总结：
-
-> 现有 TTT 方法让模型用自己的 self-reward 继续训练，早期能涨但很快 reward drift、模式变窄；TEMPO 通过“标注集校准 critic + 未标注测试题更新 policy”的交替过程，把额外 test-time compute 转化成持续收益。
 
 # 背景：为什么 test-time training 会卡住
 
@@ -423,14 +419,7 @@ TEMPO 的主要贡献是把 test-time training 从“模型自己给自己打分
 
 > TEMPO 不是让模型盲目自我强化，而是让模型在未标注测试题上学习，同时用标注数据定期校准“什么是正确”。
 
-## 附录：PDF 解析与图表抽取自检
-
-- PDF 已成功读取：标题、作者、摘要、章节结构、公式、Figure、Table 和 Algorithm 均可解析。
-- 已抽取关键图表：Fig.1、Fig.2 / Algorithm 1、Table 1、Fig.3/4、Table 2、Fig.5/6。
-- 使用图片裁剪的复杂图表：TEMPO scalability、算法流程、数学主结果、diversity / scaling 曲线、通用推理结果、消融曲线。
-- 已检索 arXiv、arXiv HTML、Project Page 和 GitHub。
-
 ## 索引信息
 
-> 类别：论文笔记 / 大模型后训练 / Test-Time Training / Reasoning  
+> 类别：论文笔记 / 强化学习 / 大模型 / Test-Time Training  
 > 索引标签：#TEMPO #TestTimeTraining #ReasoningModel #EM #ELBO #Critic #PolicyOptimization #RLVR #AIME #Qwen3 #OLMO3

@@ -1,4 +1,4 @@
-> Flow-GRPO 的核心是把原本确定性的 flow matching 采样过程改造成可随机探索的 SDE 过程，然后用 GRPO 在生成样本的 reward 上做在线 RL 更新，从而把偏好、组合约束、文字渲染能力真正写进 flow model 的参数里。
+> Flow-GRPO 把原本确定性的 flow matching 采样过程改造成可随机探索的 SDE 过程，再用 GRPO 在生成样本的 reward 上做在线 RL 更新，使 SD3.5-M 在 GenEval 上从 0.63 提升到 0.95，并把偏好、组合约束和文字渲染能力写进 flow model 参数。
 
 # 论文概览
 
@@ -13,10 +13,6 @@
 - GitHub：<https://github.com/yifan123/flow_grpo>
 - Hugging Face Paper：<https://huggingface.co/papers/2505.05470>
 - 会议：公开信息显示为 NeurIPS 2025
-
-一句话总结：
-
-> 这篇论文把 LLM 里常用的 GRPO 搬到 flow matching 图像生成模型上，通过 ODE-to-SDE 引入随机探索，再用 group-relative reward 更新模型，使 SD3.5-M 在 GenEval 上从 0.63 提升到 0.95，并显著改善文字渲染和人类偏好对齐。
 
 # 背景：为什么 flow model 做在线 RL 不直接？
 
@@ -400,15 +396,7 @@ Flow-GRPO 解决了 flow matching 模型做在线 RL 的两个关键障碍：
 
 实验上，它让 SD3.5-M 在 GenEval 上从 0.63 提升到 0.95，OCR 从 0.59 提升到 0.92，并在 PickScore 对齐上获得稳定收益。更重要的是，论文展示了在线 GRPO 不只适用于 LLM，也可以迁移到 flow matching 这类连续生成模型。
 
-## 附录：PDF 解析与图表抽取自检
-
-- PDF 已成功读取：标题、作者、摘要、章节结构、公式、Figure、Table 均可解析。
-- 已抽取关键图表：Fig.1、Fig.2、Fig.3、Fig.4、Fig.5、Fig.6、Fig.7、Table 1、Table 2、Table 3、Table 4。
-- 使用图片裁剪的复杂图表：方法总览、主结果表、定性图、alignment 对比、KL 消融、denoising/noise 消融、泛化表。
-- 公式已用 MathJax 形式重写。
-- 已检索 arXiv、GitHub、Hugging Face Paper 和 NeurIPS slides 信息。
-
 ## 索引信息
 
-> 类别：论文笔记 / Flow Matching / Online RL / GRPO / Text-to-Image Alignment  
+> 类别：论文笔记 / 强化学习 / Flow Matching / GRPO / Text-to-Image Alignment  
 > 索引标签：#FlowGRPO #GRPO #FlowMatching #OnlineRL #TextToImage #ODEtoSDE #DenoisingReduction #RewardHacking #KLRegularization
