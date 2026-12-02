@@ -675,3 +675,31 @@
 - 复刻四组 Pass@1、两数据集的 $K$ 消融和 wall-clock / 显存口径，区分 policy-training episodes 与额外 auxiliary rollouts，并分析无偏性成立条件、step grouping 近似与 reset 假设。
 - 补充 PPO 在 $\lambda=1$ 时的 GAE 退化形式，明确 PPO 与 VinePPO 不仅 value 来源不同；完整 PPO clipping、inner epochs、advantage normalization 与 step 广播不在论文的无偏性证明范围内。
 - 从完整 PDF 裁取 Fig.1、2、4、5、6、8 至 `wiki/assets/vineppo_*.png`，移除英文 caption；保存原始 PDF 至 `raw/`，同步更新 `wiki/index.md` 强化学习分类。
+
+## [2026-11-30] 摄取 | OPSD On-Policy Self-Distillation
+
+- 精读 arXiv:2601.18734v4（ICML 2026，PMLR 306），新增 `wiki/training-opsd.md`；梳理同模型 privileged teacher、隐式合理化、固定 step-0 teacher（LoRA）、全词表 Forward KL vs. 采样 token PG，以及词表级 pointwise KL clipping。
+- 复刻 Table 1–9 核心实验与消融（Avg@12 主表、25 步轨迹、风格 vs. 数学 token KL、散度与全词表消融），明确区分 step 100 与逐榜 peak、Avg@12 与 pass@8 口径，以及超 100 步 collapse、理解门槛与单 seed 边界。
+- 从完整 PDF 裁取 Fig.1–5 至 `wiki/assets/opsd_*.png`，全部去除英文 caption；保存原始 PDF 至 `raw/OPSD 2601.18734.pdf`，同步更新 `wiki/index.md` 强化学习分类。
+
+## [2026-11-30] 维护 | 索引单列 On-Policy Distillation（OPD）分类
+
+- 在 `wiki/index.md` 中新增 `## On-Policy Distillation（OPD）` 大类，将 `training-opsd`、`training-mopd`、`rl-opsa`、`training-sft_rl` 从「强化学习」迁出并按发布时间排序。
+- 同步更新 `AGENTS.md` 中的索引大类清单。
+
+## [2026-11-30] 新增 | OPD 专题索引页 `index-opd.md`
+
+- 新增 `wiki/index-opd.md`，简要介绍 On-Policy Distillation 的核心动机、GKD-style 与 PG-style 两条公式路线，并整理 13 篇核心论文与博客的演进脉络，明确标注本 wiki 已收录（4 篇）与未收录（9 篇）清单及补读优先级。
+- 同步将 `index-opd` 加入 `wiki/index.md` 的 `## On-Policy Distillation（OPD）` 分类。
+
+## [2026-12-01] 摄取 | SuperMimic 可微世界模型规模化人形全身控制
+
+- 精读 arXiv:2610.28480v3（CoRL 2026 Oral），新增 `wiki/embodied-super_mimic.md`；梳理 Dyna 式三阶段联合闭环、确定性 MLP 世界模型与 sim context $\xi$ / 外部噪声 $\eta_t$ 剥离、$k=8$ 自回归拟合、短视界 BPTT（$H=32$）配 GAE critic 与软存活权重 $\hat{c}_t$，以及共享解码器多接口架构。
+- 复刻 Table 1、Table A.1、Table A.8 等核心对比与动作分组失败表，拆解 11×–62× 想象吞吐与 64× 一阶梯度红利，并明确标出 BONES-SEED 训练集覆盖口径、跨硬件/数据倍率边界与平地无交互局限。
+- 从完整 PDF 裁取 Fig.2–7 至 `wiki/assets/supermimic_*.png`，全部去除英文 caption；保存原始 PDF 至 `raw/SuperMimic 2610.28480.pdf`，同步更新 `wiki/index.md` 机器人与 VLA 分类。
+
+## [2026-12-02] 维护与整理 | 优化 SuperMimic / read_raw 并新增具身专题索引
+
+- 优化 `wiki/embodied-super_mimic.md`：在背景开头补齐 motion tracking 的任务定义、输入输出与难点；统一区分「关节角（rad）」与「3D 空间位置」；修复前置公式引用与公式逐项拆解；按通俗逻辑重写核心方法与实验分析，并补充 MuJoCo Sim-to-Real 两道鸿沟及 SuperMimic 破局原因；插入 DreamerV3 梯度路径对比图至 `wiki/assets/supermimic_vs_dreamerv3_grad.png` 并整理对比小节。
+- 更新 `read_raw.md`：将「通俗易懂，文章想表达的内容逻辑比实现细节重要」写入总体目标、核心方法精读、读图要求、风格要求与交付前自检。
+- 新增 `wiki/index-embodied.md`：梳理具身智能六大论文主线、具身 VLA 与 GPT-6 Astra / Gemini 4 Argon 等通用大模型的核心差异及四层榜单地图（ERQA / RoboMME / LIBERO-GeoMotion / RobotWorld 等），盘点本 wiki 已收录的 22 篇具身相关页面，并按优先级给出待补论文清单；同步更新 `wiki/index.md`。

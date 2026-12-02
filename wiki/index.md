@@ -28,11 +28,18 @@
 | [training-gft](./training-gft.md) | 2026-04 | 大模型 | **GFT: From Imitation to Reward Fine-Tuning**：把 SFT 解释为退化 policy gradient，并用 group advantage 与动态系数修正兼顾知识注入、训练稳定和后续 RL 探索空间。 |
 | [training-tempo](./training-tempo.md) | 2026-04-21 | 大模型 | **TEMPO: Scaling Test-time Training for Large Reasoning Models**：把 TTT 写成 EM 式 actor-critic 过程，通过周期性 critic 校准解决 self-reward drift 和 diversity collapse。 |
 | [rl-test_time_gradient_guidance_flow_policies](./rl-test_time_gradient_guidance_flow_policies.md) | 2026-06 | 具身 | **Test-Time Gradient Guidance of Flow Policies in Reinforcement Learning**：在推理时用 Q 函数梯度引导 flow policy 的 denoising 过程，提高离线 RL 动作质量。 |
-| [training-mopd](./training-mopd.md) | 2026-06-29 | 大模型 | **MOPD**：先并行训练同源领域 RL teacher，再在 student 自己的 rollout 上按 prompt 路由逐 token 蒸馏，把多领域 teacher 的能力整合进一个模型。 |
 | [rl-grpo_group_std_identity](./rl-grpo_group_std_identity.md) | 2026-06-30 | 大模型 | **Group-Standard-Deviation Identity**：对 binary reward 给出 GRPO 有限组更新、silent-group rate 与 group-size law，统一解释 Dr. GRPO 的去 std 和 DAPO 的动态重采样。 |
-| [rl-opsa](./rl-opsa.md) | 2026-08-31 | 大模型 | **On-Policy Self-Adaptation**：OPD 的有效更新集中在最低 logp token 的负 advantage；OPSA 去掉 teacher，用条内熵缩放负信号。 |
-| [training-sft_rl](./training-sft_rl.md) | — | 大模型 | **SFT, RL, and On-Policy Distillation Through a Distributional Lens**：从分布塑形角度比较 SFT、RL 和 OPD，解释 on-policy 数据为什么能减少遗忘。 |
 | [rl-selfplay](./rl-selfplay.md) | — | 自动驾驶 | **GIGAFLOW / nuPlan self-play**：整理自动驾驶自我博弈、大规模仿真、优势过滤，以及 PDM-Hybrid、Diffusion-ES 等 nuPlan 方法对比。 |
+
+## On-Policy Distillation（OPD）
+
+| 论文 | 发布时间 | 摘要 |
+| --- | --- | --- |
+| [index-opd](./index-opd.md) | — | **OPD 专题索引与路线图**：梳理 On-Policy Distillation 的 GKD-style / PG-style 两条路线、核心论文演进，以及本 wiki 已收录与待补论文清单。 |
+| [training-opsd](./training-opsd.md) | 2026-01-26 | **OPSD（On-Policy Self-Distillation）**：同一模型凭是否看到参考解分裂出 student 与固定初始 teacher，在短 on-policy rollout 上用全词表 Forward KL 加词表级 pointwise clipping 压制风格词偏置并提升 token 效率。 |
+| [training-mopd](./training-mopd.md) | 2026-06-29 | **MOPD**：先并行训练同源领域 RL teacher，再在 student 自己的 rollout 上按 prompt 路由逐 token 蒸馏，把多领域 teacher 的能力整合进一个模型。 |
+| [rl-opsa](./rl-opsa.md) | 2026-08-31 | **On-Policy Self-Adaptation**：OPD 的有效更新集中在最低 logp token 的负 advantage；OPSA 去掉 teacher，用条内熵缩放负信号。 |
+| [training-sft_rl](./training-sft_rl.md) | — | **SFT, RL, and On-Policy Distillation Through a Distributional Lens**：从分布塑形角度比较 SFT、RL 和 OPD，解释 on-policy 数据为什么能减少遗忘。 |
 
 ## RL 世界模型
 
@@ -53,6 +60,7 @@
 
 | 论文 | 发布时间 | 摘要 |
 | --- | --- | --- |
+| [index-embodied](./index-embodied.md) | — | **具身智能专题索引与路线图**：梳理具身六大论文类别、VLA 与 GPT-6 Astra / Gemini 4 Argon 等通用大模型的区别与四层榜单地图，以及本 wiki 22 篇已收录与待补论文清单。 |
 | [embodied-aloha](./embodied-aloha.md) | 2023-04-23 | **ALOHA + ACT**：<$20k 双臂 joint-space 遥操采集示范，用 action chunking、temporal ensemble 与 CVAE 在 10 分钟 demo 内学会毫米级真实操作。 |
 | [embodied-umi](./embodied-umi.md) | 2024-02 | **UMI**：手持 GoPro 夹爪野外示教，relative EE trajectory + latency matching + Diffusion Policy，无需 robot 采集即可跨平台部署并 zero-shot 泛化。 |
 | [embodied-ego_mimic](./embodied-ego_mimic.md) | 2024-10-31 | **EgoMimic**：将第一视角人类视频、3D hand tracks 与遥操作机器人数据对齐后共同训练 ACT 策略，提升真实操作的泛化与数据效率。 |
@@ -63,6 +71,7 @@
 | [embodied-harness_vla](./embodied-harness_vla.md) | 2026-07-09 | **Embodied Harness VLA**：将冻结 VLA 作为可重试的接触操作 primitive，以记忆引导 agent 和固定解析 primitive 处理任务重绑定、空间 staging 与失败恢复。 |
 | [embodied-dyna_2](./embodied-dyna_2.md) | 2026-08 | **Dyna-2**：百万小时 egocentric human video 上的 World-Action Model，展示 human→robot transfer scaling law；视频 co-train 是跨 embodiment 主轴。 |
 | [embodied-behavioral_cloning_mystery](./embodied-behavioral_cloning_mystery.md) | 2026-08 | **Behavioral Cloning Mystery**：在 fresh-data 仿真中复现过拟合、open-loop、超大 action expert 与 feature scaling 四个反常现象，统一指向 test-time distribution shift 和 temporal expressivity mismatch。 |
+| [embodied-super_mimic](./embodied-super_mimic.md) | 2026-10-20 | **SuperMimic**：用单个确定性可微 MLP 世界模型摊销人形刚体与接触动力学，在短视界想象（$H=32$）中做 BPTT + GAE critic；单卡 H100 3 小时超百卡 SONIC，2 卡 9.8 小时在 129,514 条动作 0 失败并迁移真机 Unitree G1。 |
 | [embodied-bfm_zero](./embodied-bfm_zero.md) | — | 机器人运动控制笔记：Unitree G1 的自由度分布、当前观测维度和历史观测维度计算。 |
 
 ## Action Policy

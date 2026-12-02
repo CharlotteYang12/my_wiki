@@ -68,6 +68,7 @@
 
 - `大模型训练系统与优化`
 - `强化学习`
+- `On-Policy Distillation（OPD）`
 - `RL 世界模型`
 - `生成世界模型`
 - `机器人与 VLA`
