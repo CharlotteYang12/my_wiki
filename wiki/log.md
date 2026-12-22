@@ -703,3 +703,147 @@
 - 优化 `wiki/embodied-super_mimic.md`：在背景开头补齐 motion tracking 的任务定义、输入输出与难点；统一区分「关节角（rad）」与「3D 空间位置」；修复前置公式引用与公式逐项拆解；按通俗逻辑重写核心方法与实验分析，并补充 MuJoCo Sim-to-Real 两道鸿沟及 SuperMimic 破局原因；插入 DreamerV3 梯度路径对比图至 `wiki/assets/supermimic_vs_dreamerv3_grad.png` 并整理对比小节。
 - 更新 `read_raw.md`：将「通俗易懂，文章想表达的内容逻辑比实现细节重要」写入总体目标、核心方法精读、读图要求、风格要求与交付前自检。
 - 新增 `wiki/index-embodied.md`：梳理具身智能六大论文主线、具身 VLA 与 GPT-6 Astra / Gemini 4 Argon 等通用大模型的核心差异及四层榜单地图（ERQA / RoboMME / LIBERO-GeoMotion / RobotWorld 等），盘点本 wiki 已收录的 22 篇具身相关页面，并按优先级给出待补论文清单；同步更新 `wiki/index.md`。
+
+## [2026-12-14] 新增 | RUA（Robot-Use Agent）专题索引
+
+- 新增 `wiki/index-embodied-agent.md`，按 Harness 设计、模型后训练、程序自我改进、推理与系统效率四条路线整理 14 项工作及精读顺序。
+- 对照 PEAR、Fast-RUA、Neso 的训练与评测范围，结合 JustRUA 和 Robota-RSI 区分模型权重与可复用程序各自承载的经验。
+- 在 `wiki/index.md` 的「机器人与 VLA」下新增 RUA 子标题，在 `wiki/index-embodied.md` 补充专题入口；未移动图片。
+
+## [2026-12-14] 维护 | 合并具身智能与 RUA 专题索引
+
+- 将 RUA 专题并入 `wiki/index-embodied.md`，统一大模型与 VLA 的分工说明、论文清单和阅读路线，区分已有的 22 篇笔记与待精读的 14 项 RUA 工作。
+- 核对原专题表格和链接后移除独立页，保留 `wiki/index.md` 的 RUA 子标题并直接链接到合并后的章节；未移动图片。
+
+## [2026-12-14] 维护 | 拆分 VLA 与具身基础、Robot-Use Agent 两份索引
+
+- `wiki/index-embodied.md` 保留动作表示、数据与预训练、策略后训练、全身控制四个方向的 21 篇笔记，以及操作与跟踪评测。
+- `wiki/index-embodied-agent.md` 按「具身大脑 / 通用大模型直控」和「长程编排与 Agent Harness」组织，收录 Harness VLA 笔记、直控评测和 14 项 RUA 工作。
+- 两页分别维护论文清单、阅读路线和索引信息；`wiki/index.md` 分别直达两页，Harness VLA 条目归入 RUA 子标题。未移动图片。
+
+## [2026-12-14] 摄取 | PEAR：在仿真中用任务成败训练 Robot-Use Agent
+
+- 新增 `wiki/embodied-pear.md`，区分末端位姿增量与关节控制，解释组内优势、异步梯度校正、三阶段课程及真机迁移的条件，核对完整 RoboDojo 评测和 YAM 失败记录。
+- 归档 `raw/PEAR 2611.18562v2.pdf`（21 页）。从 PDF 裁出 Fig.1 上部、2、3、4、7a–b、9 至 `wiki/assets/pear_*.png`；Markdown 复刻 Table 2、3，节选或汇总 Table 1、5、7，试渲染两条编号公式及行内公式。
+- 在 `wiki/index.md` 的 RUA 分组收录精读，更新 `wiki/index-embodied-agent.md` 的阅读状态、动作接口和训练成本口径。已找到项目、代码与权重，未找到公开接收信息。
+
+## [2026-12-14] 维护 | 建立专题索引规范，按四条研究路线整理 RUA
+
+- 新增 `read_index.md`，在 `AGENTS.md` 和 `read_raw.md` 接入专题维护流程。以论文主要研究问题确定归属，阅读优先级与收录状态分开维护。
+- 重整 `wiki/index-embodied-agent.md`：直控与分层协作作为背景，按 Harness 设计、原生能力后训练、程序自我改进、推理与系统效率组织阅读清单。原 14 项工作加 Harness VLA 共 15 项，另列 8 篇直控与评测读物。
+- 补充成功率、阶段进度、跨本体迁移和单位成功成本的读法，保留跨论文对照，更新 `wiki/index.md` 摘要。未移动图片。
+
+## [2026-12-14] 维护 | 精简 RUA 专题索引
+
+- `wiki/index-embodied-agent.md` 开头改为「技术路线、核心问题、代表工作」四行表，点击路线直达论文清单。
+- 压缩背景、评测和论文对比，保留 15 项研究工作、8 篇基础读物及精读链接；同步 `wiki/index.md` 摘要，未移动图片。
+
+## [2026-12-14] 维护 | 调整 RUA 专题导读
+
+- `wiki/index-embodied-agent.md` 保留研究方向表，围绕能力来源与使用代价串联四条路线。导读只说明 RUA 与 VLA 的关系，各组清单补一句研究重点。
+- 同步 `wiki/index.md` 摘要，未移动图片。
+
+## [2026-12-14] 维护 | 按研究方向合并已读与待读清单
+
+- `read_index.md` 规定每个方向共用一张阅读表，首列标明阅读状态，读完在原行补笔记链接，优先级单独保留。
+- 统一 `wiki/index-embodied-agent.md`、`wiki/index-embodied.md` 和 `wiki/index-opd.md`，共 66 项：已读 25 项、待读 39 项、基础笔记 2 项。
+- `wiki/index.md` 新增三处阅读清单直达链接。已核对表格、本地链接和页内锚点，未移动图片。
+
+## [2026-12-14] 新增 | Robot-Use Agent 评测集与评估方法
+
+- 新增 `wiki/embodied-rua-benchmarks.md`，按能力解释 14 个评测集，结合 Astra 和 PEAR 的实验区分答题、整项成功、阶段进度、重复执行稳定性与真机迁移。
+- `wiki/index-embodied-agent.md` 的评测表改为分节导航，`wiki/index.md` 在 RUA 下新增入口。保留原有论文阅读状态，未移动图片。
+
+## [2026-12-14] 维护 | RUA Benchmark 改为数据与场景速查
+
+- `wiki/embodied-rua-benchmarks.md` 按 LIBERO 系列、其他机器人操作、离线问答整理 14 个评测集，列出数据量、场景、机器人和仿真平台，移除模型成绩和算分教程。
+- 同步 `wiki/index-embodied-agent.md` 导航与 `wiki/index.md` 摘要，未移动图片。
+
+## [2026-12-14] 维护 | 按任务难点图解 RUA Benchmark
+
+- `wiki/embodied-rua-benchmarks.md` 按场景理解、操作泛化、精细动作与双臂协作、记忆与长任务分组，用 RoboDojo 和 RobotWorld 对照综合操作与跨本体任务。
+- 从 LIBERO-Plus、LIBERO-GeoMotion、RoboMME、RoboDojo 论文原图裁出 4 组任务画面，存入 `wiki/assets/`，补中文图注和来源；同步 `wiki/index-embodied-agent.md` 与 `wiki/index.md`。
+
+## [2026-12-14] 维护 | 具身任务 Benchmark 作为共享基础资料
+
+- `wiki/embodied-rua-benchmarks.md` 改为通用评测导读，先说明离线问答、仿真闭环、真机闭环及规模单位，再按能力介绍评测集。保留原路径和 4 组图。
+- `wiki/index.md` 将入口移至「机器人与 VLA」，`wiki/index-embodied.md` 与 `wiki/index-embodied-agent.md` 共同引用。
+
+## [2026-12-14] 维护 | RoboDojo 仿真与真机对照表
+
+- `wiki/embodied-rua-benchmarks.md` 的 RoboDojo 仿真、真机改为同表两行，按规模、平台和任务构成对照。同步 `wiki/index.md` 入口，未移动图片。
+
+## [2026-12-15] 维护 | PEAR 的跨任务泛化
+
+- `wiki/embodied-pear.md` 开篇突出仿真课程、回合成败奖励和短任务向长任务的迁移，限定与 π0.5 对比的测试条件。同步 `wiki/index.md` 摘要，未移动图片。
+
+## [2026-12-15] 维护 | 论文精读用一句话开篇
+
+- `read_raw.md` 明确标题下只写一句具体结论，优先保留用户原意，实验数字留在正文。同步精简 `wiki/embodied-pear.md` 导读与 `wiki/index.md` 摘要，未移动图片。
+
+## [2026-12-15] 维护 | 拆解 PEAR 的策略梯度公式
+
+- `wiki/embodied-pear.md` 从单个 token 的梯度贡献讲到整批更新，区分回合优势、异步采样修正和逐步归因。`wiki/index.md` 增加直达链接，未改动精读规范或图片。
+
+## [2026-12-15] 摄取 | Fast-RUA：工具、短示范与仿真试错
+
+- 新增 `wiki/embodied-fast_rua.md`，拆解三维测量、短程序示范与 GRPO 的分工，对照 PEAR 区分训练成本、单轮决策耗时和跨环境泛化，注明真机版使用的额外仿真数据。
+- 读取 v3 完整 PDF（13 页），裁取 Fig.2–6 至 `wiki/assets/`，用 Markdown 复刻 Table 1–2。检查了公式（1）–（3）与行内公式的渲染、图片和链接。
+- 同步 `wiki/index.md` 和 `wiki/index-embodied-agent.md`，在后训练方向将原条目标为已读，更新效率对照与阅读建议。
+
+## [2026-12-15] 索引 | X-Harness 与 Skydive
+
+- `wiki/index-embodied-agent.md` 在 Harness Engineering 下将 X-Harness 前置为原论文条目主名，新增 Skydive 产品与 Tutor 真机演示报道。两项均为待读，`wiki/index.md` 补充该方向的直达链接。
+
+## [2026-12-15] 摄取 | X-Harness：离线写程序，运行时按需补救
+
+- 新增 `wiki/embodied-x_harness.md`，从倒瓶、插销和双臂舀豆解释七组设计实验，区分离线闭环与在线接管、已知任务换布局与新任务泛化、录像回放与真机执行。
+- 读取 v2 全文 37 页，按 PDF 编号裁取 Fig.2、3、5a–b、8a–b、9、14b、18 至 `wiki/assets/`。用 Markdown 整理 Table 1、2、31 和附录 G 的关键对照，检查图片、公式及链接。
+- 更新 `wiki/index.md` 和 `wiki/index-embodied-agent.md`，将 Harness Engineering 原条目标为已读，补充与 Fast-RUA 的调用时机对照。
+
+## [2026-12-15] 维护 | 精简 Fast-RUA 方法讲解
+
+- `wiki/embodied-fast_rua.md` 按输入输出、三维工具、双模式 SFT、闭环 RL 重排方法，用四组消融区分训练步数与单轮生成成本，补充 OpenRUA 对照。
+- 同步 `wiki/index.md` 摘要和 `wiki/index-embodied-agent.md` 的阅读重点与跳转链接。沿用原有五张配图，未修改 `read_raw.md`。
+
+## [2026-12-15] 维护 | 精简论文精读指南
+
+- `read_raw.md` 合并重复模板和自检清单，要求开篇一句话点题、方法先讲做法再讲原因、消融先列对照再解释结果。
+- 保留关键公式的七条讲解要求、原文编号、改写标注和排版检查。常规交互流程可直接用图或步骤说明。
+
+## [2026-12-16] 摄取 | Astranomy：同一个 Astra 怎样控制机械臂
+
+- 新增 `wiki/embodied-astranomy.md`，对比直控、持续会话和监督 Cosmos，区分全量评测和子集消融，解释几何换算、动作表示、历史、工具与推理成本。
+- 依据 NVIDIA 在线报告（CoRL 2026 LBR，官网 arXiv 仍待发布，未找到独立 PDF），从 Fig.13、18、23、25 的原图或视频取图至 `wiki/assets/`。整理 Table 2、3、A1–A4、A7–A11 的关键对照。公开实现的协议差异注明二手来源。
+- 更新 `wiki/index.md` 和 `wiki/index-embodied-agent.md`，在 Harness Engineering 原行标记已读，补充与 Fast-RUA 的工具对照。
+
+## [2026-12-16] 维护 | Fast-RUA 的训练与部署效率对比
+
+- 更新 `wiki/embodied-fast_rua.md` 第 5 节，对照 PEAR 的 RL 算力、输出长度和推理预算，再用 Astranomy 的放笔任务拆解调用次数、等待、执行和费用。区分真机演示与仿真均值。
+- 保留 SFT 和 GRPO 核心公式，用表格说明交互耗时。同步总索引和 RUA 专题，沿用已有配图。
+- 在部署对比表补入 PEAR 的 LIBERO-only 和追加 RoboDojo 训练两个版本，区分 Fig.5 的延迟估算与 RoboLab 实测成功率。
+- 在 `wiki/embodied-fast_rua.md` 补充双卡、每回合 20 次调用的推理费用估算，区分单回合 GPU 费用与含失败重试的每次成功成本。
+- 将 PEAR 和 Fast-RUA 的 GPU 费用估算直接列入部署对比表，注明 PEAR 追加 RoboDojo 训练后沿用原延迟假设。
+
+## [2026-12-16] 评测 | 具身模型参评任务与主要榜单前五
+
+- 在 `wiki/embodied-rua-benchmarks.md` 增加模型选榜指引和 Astra 的具体任务，区分直接发动作、调用工具和监督执行。
+- 按赛道整理 RoboDojo、RoboLab-120、RoboMME、RoboTwin 2.0 前五与方法，另列 LIBERO-Plus 原作者基线前五。
+- 同步总索引、VLA 和 RUA 专题入口，保留原有配图。
+- 补充 RoboDojo 与 RoboTwin 参评方法及来源，区分系列设计和可核实的参评配置。
+- 将参评模型和 Astra 的任务实例移到对应评测集介绍之后，更新总索引和 RUA 专题链接。
+- RoboDojo 仿真 Agent 榜分列公司、方法、基座和成绩；按官方 JSON 补齐分项成功率，DeepSeek 总成功率取 0.83%。
+- 给五个榜单标题补上对应的能力分类，同步页内导航与具身专题链接。
+- 按 RoboDojo 官方榜单补齐仿真常规策略榜、真机榜前五的公司或团队，区分 π0.5 的开发方和评测方。
+- 补齐 RoboLab-120、RoboMME、RoboTwin 2.0 和 LIBERO-Plus 其余 7 张表的公司或团队，注明 RoboMME 代提交和 LIBERO-Plus 微调配置的归属。
+
+## [2026-12-21] 论文精读 | π₁ 动作原生预训练
+
+- 根据 `raw/pi1.pdf`（33 页）新增 `wiki/embodied-pi_1.md`，区分通用长任务评测、专项微调和跨本体零样本迁移。
+- 裁取图 3、5、7、13、17，复刻图 11、17 数据与表 2 节选，解释物理任务时域的双重门槛。
+- 更新总索引和具身基础专题的预训练清单、评测口径与阅读路线；未移动原始资料。
+
+## [2026-12-21] 复读 | π₁ 的训练目标、纠错与证据边界
+
+- 按 `read_raw_old.md` 重读报告，改写 `wiki/embodied-pi_1.md`，补充动作与视频的监督路径、优势分位、实机失败恢复和复现实验设计。区分原文式（1）与帮助理解的整理式。
+- 新增图 2、图 10 装袋片段和图 16，摘录图 14 的问答得分与时延。同步总索引及具身专题，注明 §4 与图 7 的时域口径差异。

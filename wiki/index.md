@@ -35,7 +35,7 @@
 
 | 论文 | 发布时间 | 摘要 |
 | --- | --- | --- |
-| [index-opd](./index-opd.md) | — | **OPD 专题索引与路线图**：梳理 On-Policy Distillation 的 GKD-style / PG-style 两条路线、核心论文演进，以及本 wiki 已收录与待补论文清单。 |
+| [index-opd](./index-opd.md) | — | **OPD**：从全词表与采样两种蒸馏方法，读到自蒸馏、多教师整合和机制验证。[阅读清单](./index-opd.md#分方向阅读清单) |
 | [training-opsd](./training-opsd.md) | 2026-01-26 | **OPSD（On-Policy Self-Distillation）**：同一模型凭是否看到参考解分裂出 student 与固定初始 teacher，在短 on-policy rollout 上用全词表 Forward KL 加词表级 pointwise clipping 压制风格词偏置并提升 token 效率。 |
 | [training-mopd](./training-mopd.md) | 2026-06-29 | **MOPD**：先并行训练同源领域 RL teacher，再在 student 自己的 rollout 上按 prompt 路由逐 token 蒸馏，把多领域 teacher 的能力整合进一个模型。 |
 | [rl-opsa](./rl-opsa.md) | 2026-08-31 | **On-Policy Self-Adaptation**：OPD 的有效更新集中在最低 logp token 的负 advantage；OPSA 去掉 teacher，用条内熵缩放负信号。 |
@@ -60,19 +60,31 @@
 
 | 论文 | 发布时间 | 摘要 |
 | --- | --- | --- |
-| [index-embodied](./index-embodied.md) | — | **具身智能专题索引与路线图**：梳理具身六大论文类别、VLA 与 GPT-6 Astra / Gemini 4 Argon 等通用大模型的区别与四层榜单地图，以及本 wiki 22 篇已收录与待补论文清单。 |
+| [index-embodied](./index-embodied.md) | — | **VLA 与具身基础**：从动作表示、数据与预训练、策略后训练、全身控制四个方向，整理机器人怎样学会把动作做准、做稳。[阅读清单](./index-embodied.md#分方向阅读清单) |
+| [具身任务 Benchmark 图解](./embodied-rua-benchmarks.md) | — | 按能力图解 14 个评测集，结合各榜任务介绍 VLA、WAM 和 Astra 的表现，附[主要榜单前五与方法](./embodied-rua-benchmarks.md#主要榜单前五)。 |
 | [embodied-aloha](./embodied-aloha.md) | 2023-04-23 | **ALOHA + ACT**：<$20k 双臂 joint-space 遥操采集示范，用 action chunking、temporal ensemble 与 CVAE 在 10 分钟 demo 内学会毫米级真实操作。 |
 | [embodied-umi](./embodied-umi.md) | 2024-02 | **UMI**：手持 GoPro 夹爪野外示教，relative EE trajectory + latency matching + Diffusion Policy，无需 robot 采集即可跨平台部署并 zero-shot 泛化。 |
 | [embodied-ego_mimic](./embodied-ego_mimic.md) | 2024-10-31 | **EgoMimic**：将第一视角人类视频、3D hand tracks 与遥操作机器人数据对齐后共同训练 ACT 策略，提升真实操作的泛化与数据效率。 |
 | [embodied-pi_0_5](./embodied-pi_0_5.md) | 2025-04-22 | **π0.5: Open-World Generalization**：用异构数据 co-training、语义子任务与 flow action expert，在未见家庭中完成长程移动操作。 |
 | [embodied-pi_0_6](./embodied-pi_0_6.md) | 2025-11-19 | **π∗0.6 / RECAP**：用分布式 value function 将经验转成优势条件，结合自主 rollout 与人工纠错迭代提升真实机器人 VLA。 |
+| [embodied-pi_1](./embodied-pi_1.md) | 2026-12-16 | **π₁**：以动作监督训练视觉，联合预测动作与未来画面；执行时跳过视频生成，用分层推理把长任务计划细化到双臂动作。 |
 | [embodied-midtrain](./embodied-midtrain.md) | 2026-04-21 | **EmbodiedMidtrain**：通过轻量分类器从 VLM 数据中筛选更接近 VLA 分布的数据，用中段训练提升机器人任务表现。 |
 | [embodied-galaxea_g_0_5](./embodied-galaxea_g_0_5.md) | 2026-06-01 | **Galaxea G0.5**：统一自回归 VLA，让单个 decoder 同时生成 CoT 和 action tokens，并通过 ActionCodec、visual memory 支持跨机器人控制。 |
-| [embodied-harness_vla](./embodied-harness_vla.md) | 2026-07-09 | **Embodied Harness VLA**：将冻结 VLA 作为可重试的接触操作 primitive，以记忆引导 agent 和固定解析 primitive 处理任务重绑定、空间 staging 与失败恢复。 |
 | [embodied-dyna_2](./embodied-dyna_2.md) | 2026-08 | **Dyna-2**：百万小时 egocentric human video 上的 World-Action Model，展示 human→robot transfer scaling law；视频 co-train 是跨 embodiment 主轴。 |
 | [embodied-behavioral_cloning_mystery](./embodied-behavioral_cloning_mystery.md) | 2026-08 | **Behavioral Cloning Mystery**：在 fresh-data 仿真中复现过拟合、open-loop、超大 action expert 与 feature scaling 四个反常现象，统一指向 test-time distribution shift 和 temporal expressivity mismatch。 |
 | [embodied-super_mimic](./embodied-super_mimic.md) | 2026-10-20 | **SuperMimic**：用单个确定性可微 MLP 世界模型摊销人形刚体与接触动力学，在短视界想象（$H=32$）中做 BPTT + GAE critic；单卡 H100 3 小时超百卡 SONIC，2 卡 9.8 小时在 129,514 条动作 0 失败并迁移真机 Unitree G1。 |
 | [embodied-bfm_zero](./embodied-bfm_zero.md) | — | 机器人运动控制笔记：Unitree G1 的自由度分布、当前观测维度和历史观测维度计算。 |
+
+### RUA（Robot-Use Agent）
+
+| 页面 | 发布时间 | 摘要 |
+| --- | --- | --- |
+| [index-embodied-agent](./index-embodied-agent.md) | — | **Robot-Use Agent**：从[系统设计](./index-embodied-agent.md#harness-engineering)、模型后训练、自我改进和推理效率四个方向，梳理机器人操作能力的来源与代价。[阅读清单](./index-embodied-agent.md#分方向阅读清单) |
+| [embodied-harness_vla](./embodied-harness_vla.md) | 2026-07-09 | **Embodied Harness VLA**：冻结 VLA，让它负责接触操作，由上层 Agent 根据记忆和执行反馈调整目标、安排动作并重试。 |
+| [embodied-astranomy](./embodied-astranomy.md) | 2026-10-14 | **Astranomy**：同一个 GPT-6 Astra 直控、持续交互或监督专用策略，对比相机标定、动作表示和交互历史对抓放成功率及耗时的影响。 |
+| [embodied-pear](./embodied-pear.md) | 2026-11-13 | **PEAR**：在仿真中由易到难地训练，把[整个回合的成败转成逐 token 的学习信号](./embodied-pear.md#只有最终的-0-和-1怎样教会模型中间几十步)，让模型学会在熟悉场景中按新目标改变动作。 |
+| [embodied-x_harness](./embodied-x_harness.md) | 2026-11-25 | **X-Harness**：让大模型提前写好并反复验证控制程序，机器人根据现场反馈自行检查和重试，卡住时再请大模型介入。 |
+| [embodied-fast_rua](./embodied-fast_rua.md) | 2026-12-03 | **Fast-RUA**：用三维工具和短示范降低 RL 开销，把单轮决策缩短到一秒以内；[对比 PEAR 与 Astranomy](./embodied-fast_rua.md#5-核心消融为什么-rl-训练能省这么多算力)，区分训练算力、单次响应与整项任务耗时。 |
 
 ## Action Policy
 
