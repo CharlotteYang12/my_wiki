@@ -852,3 +852,25 @@
 
 - 重写 `wiki/embodied-pi_1.md` 的训练主线，核对 CAIP、EgoLAP、MEM、Knowledge Insulation 和 Self-Flow，区分前作制样方法、π₁ 披露的机制与原理示例。
 - 补充 CAIP 表 7、训练依赖图、分布回报与条件动作的算例、动作视频联合训练伪代码和驾驶 WAM 对照建议。沿用原有 8 张裁图，同步总索引与具身专题。
+
+## [2026-12-23] 重构 | 按 read_raw.md 重写 π₁ 精读页（四大核心技术主线）
+
+- 重写 `wiki/embodied-pi_1.md`，修正此前叙事割裂与结构散乱问题，完整保留已核验的实验结果、消融、纠错案例与局限分析。
+- 围绕四大核心技术点重组正文：1) 四类数据源与 CAIP/EgoLAP/MEM 离线标签制造管线；2) ViT-g/16（L1 + CAIP 对比 + 稠密几何）与纯文本 Qwen3-8B 动作原生预训练及 Knowledge Insulation；3) 分布式 V/Q 离线 TD 学习、连续优势分位 $q \in [0,1]$ 条件化及与 GRPO 对照；4) 统一 Generation Expert 的动作-视频联合流匹配、不对称注意力掩码、高噪声视频时间表与 Self-Flow。
+- 沿用 `wiki/assets/` 下已核验的 8 张无英文 caption 裁图（Fig.2/3/5/7/10/13/16/17），同步更新 `wiki/index.md` 与 `wiki/index-embodied.md` 对应摘要及章节锚点。
+
+## [2026-12-23] 维护 | 对齐 read_raw.md 标题结构并补齐推理/跨本体技术剖析
+
+- 按 `read_raw.md` §2 重整 `wiki/embodied-pi_1.md` 全文一级/二级标题层级，去除“核心技术一/二/三/四”扁平命名。
+- 在 `# 核心方法精读` 下补齐原本遗漏的两项关键技术剖析：**多层级异步推理、双记忆（Rolling KV Cache + Plan/Object Memory）与实时加速（Reasoning-effort token + DFlash）**，以及**零样本跨本体迁移的底层接口支撑**。
+- 细化 CAIP 三塔 + 两阶段文本条件注意力池化 + Sigmoid 对比学习机理与 Mermaid 架构图（附 CAIP 原文 Fig. 2 链接）；因当前会话本地 PowerShell 终端挂起，CAIP Fig. 2 与 π₁ Fig. 4 裁图待终端恢复后补入 `wiki/assets/`。同步更新 `wiki/index-embodied.md` 章节锚点。
+
+## [2026-12-23] 补图 | 裁入 CAIP Fig. 2 与 π₁ Fig. 4 原文架构图
+
+- 从 CAIP（arXiv:2606.17256）第 3 页与 `raw/pi1.pdf` 第 6 页高分辨率裁取无英文 caption 的原图：`wiki/assets/caip_fig2_arch.png` 与 `wiki/assets/pi1_fig4_reasoning.png`。
+- 通过局部编辑将两张原图嵌入 `wiki/embodied-pi_1.md` 第 2.1 节与第 5 节，替换原 Mermaid 占位示意图并配中文图注。
+
+## [2026-12-23] 精炼补充 | 重组 π₁ 数据来源、模块分工与 Plan/Memory GT 来源
+
+- 通过局部编辑重组 `wiki/embodied-pi_1.md` 第 1 节：补全四类数据源的“输入 → 监督输出”、对应训练的网络模块（ViT / 8B 主干 / Generation Expert / Value Expert）及公开前作量级参考。
+- 新增“4 类数据源 × 5 类监督任务”对应矩阵，并在第 1.3 节写清任务级 Plan & Object Memory 的两层 GT 构造（人类标注子任务 $l_{0:T}$ 与成败底座 + 离线 LLM/VLM 压缩合成）。

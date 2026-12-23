@@ -27,7 +27,7 @@ VLA（Vision-Language-Action）把图像、语言指令和机器人自身状态�
 | --- | --- | --- |
 | 桌面操作能否做准 | LIBERO、SimplerEnv、RoboTwin 2.0（双臂）、RoboDojo | 看完整任务成功率，核对相机、动作接口和允许的执行步数。仿真成功不保证真机成功。 |
 | 换场景或连续执行还能否做对 | LIBERO-Plus / Pro / GeoMotion、CALVIN | 分清是换了背景、物体位置、接触要求，还是要连续完成多条指令。单次抓取成功和整条任务链成功是两种指标。 |
-| 能应付多长的真实任务 | [π₁ 的物理任务时域](./embodied-pi_1.md#实验) | 横轴是专家遥操作耗时。§4 写的是完成过半步骤的概率，图 7 标的是任务进度，复现时应分开统计；两者都不是全程成功率。 |
+| 能应付多长的真实任务 | [π₁ 的物理任务时域](./embodied-pi_1.md#主要实验结果) | 横轴是专家遥操作耗时。§4 写的是完成过半步骤的概率，图 7 标的是任务进度，复现时应分开统计；两者都不是全程成功率。 |
 | 人形能否跟上动作并保持平衡 | LAFAN1、AMASS、BONES-SEED 动作库，推搡恢复测试、Unitree G1 真机实测 | 看跟踪误差、摔倒率和未见动作表现。SuperMimic 在约 12.9 万条训练动作上零失败，说明训练集覆盖好，不能推断未见动作也零失败。 |
 
 **动作频率不等于模型推理频率。** 假设 VLA 一次给出 10 个动作，每个动作执行 20 毫秒，机器人按 50 Hz 执行，这一段就能覆盖 0.2 秒。如果全部执行完才重新看图，模型每秒只更新 5 次。读实时控制论文时，要看新观测最早能改变哪个动作。
@@ -61,7 +61,7 @@ VLA（Vision-Language-Action）把图像、语言指令和机器人自身状态�
 | ✅ [已读](./embodied-umi.md) | [UMI](https://arxiv.org/abs/2402.10329) | 2024-02 | 不带机器人出门，手持夹爪采集的轨迹怎样迁移到真机？ | P0 |
 | ✅ [已读](./embodied-ego_mimic.md) | [EgoMimic](https://arxiv.org/abs/2410.24221) | 2024-10 | 把人手和机器人夹爪的轨迹表示成同一种数据 | P0 |
 | ✅ [已读](./embodied-dyna_2.md) | [Dyna-2](https://www.dyna.co/dyna-2) | 2026-08 | 预训练用的人类视频越多，真机示范能省多少？ | P0 |
-| ✅ [已读](./embodied-pi_1.md) | [π₁](https://www.pi.website/download/pi1.pdf) | 2026-12-16 | 同一条轨迹怎样给视觉、语言和动作提供监督？[价值专家](./embodied-pi_1.md#价值专家怎样教策略选动作)怎样区分动作质量？ | P0 |
+| ✅ [已读](./embodied-pi_1.md) | [π₁](https://www.pi.website/download/pi1.pdf) | 2026-12-16 | 同一条轨迹怎样给视觉、语言和动作提供监督？[分布式 V/Q 与优势条件](./embodied-pi_1.md#3-分布式-vq-价值专家与连续优势条件对比-grpo)怎样帮助动作生成？ | P0 |
 | ✅ [已读](./embodied-midtrain.md) | [EmbodiedMidtrain](https://arxiv.org/abs/2604.20012) | 2026-04 | 怎样从通用图文数据中筛出更适合机器人任务的样本？ | P1 |
 | ✅ [已读](./world_model-jepa.md) | [V-JEPA 2](https://arxiv.org/abs/2506.09985) → [2.1](https://arxiv.org/abs/2603.14482) → [H-JEPA](https://arxiv.org/abs/2610.06805) | 2025-06 起 | 不预测每个像素，怎样学到空间关系并分层规划？ | P1 |
 | ✅ [已读](./world_model-dreamer_v4.md) | [DreamerV4](https://arxiv.org/abs/2509.24527) | 2025-09 | 用离线数据学世界模型，再让策略在模型里试错 | P2 |
@@ -95,7 +95,7 @@ VLA（Vision-Language-Action）把图像、语言指令和机器人自身状态�
 # 阅读路线
 
 1. **动作怎样生成？** 从 [ALOHA / ACT](./embodied-aloha.md) 理解动作块，再对照 Diffusion Policy、OpenVLA 和 $\pi_0$，最后看 [RTC](./action_policy-rtc.md) 怎样衔接相邻两段动作。
-2. **数据怎样扩展？** [UMI](./embodied-umi.md) → [EgoMimic](./embodied-ego_mimic.md) → [Dyna-2](./embodied-dyna_2.md) → [π₁](./embodied-pi_1.md)。先看[人类视频和机器人轨迹怎样制成训练样本](./embodied-pi_1.md#训练数据怎么造)，再看[动作与视频联合训练](./embodied-pi_1.md#动作与未来视频怎样联合训练)。对照 π₁ 的图 16 和[图 17](./embodied-pi_1.md#哪项改动最有用)，区分视觉特征更有用和整套策略做得更好。
+2. **数据怎样扩展？** [UMI](./embodied-umi.md) → [EgoMimic](./embodied-ego_mimic.md) → [Dyna-2](./embodied-dyna_2.md) → [π₁](./embodied-pi_1.md)。先看[训练数据如何获取与制造](./embodied-pi_1.md#1-训练数据如何获取与制造)，再看[动作与未来视频联合流匹配](./embodied-pi_1.md#4-动作与未来视频世界模型联合流匹配)。对照 π₁ 的图 16 和[图 17 消融](./embodied-pi_1.md#消融分析)，区分视觉特征更有用和整套策略做得更好。
 3. **模仿之后怎样继续学？** [π0.5](./embodied-pi_0_5.md) → [BC Mystery](./embodied-behavioral_cloning_mystery.md) → [RECAP](./embodied-pi_0_6.md) 与 [πRL](./rl-pirl.md)。先看策略为什么偏离示范，再比较人工纠错和在线试错。
 4. **人形怎样从仿真走到真机？** BeyondMimic → SONIC → ASAP → [SuperMimic](./embodied-super_mimic.md)。分别看跟踪目标、大规模试错、用真机数据修正仿真，以及用可微世界模型训练控制器。
 
