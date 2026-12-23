@@ -67,7 +67,7 @@
 | [embodied-ego_mimic](./embodied-ego_mimic.md) | 2024-10-31 | **EgoMimic**：将第一视角人类视频、3D hand tracks 与遥操作机器人数据对齐后共同训练 ACT 策略，提升真实操作的泛化与数据效率。 |
 | [embodied-pi_0_5](./embodied-pi_0_5.md) | 2025-04-22 | **π0.5: Open-World Generalization**：用异构数据 co-training、语义子任务与 flow action expert，在未见家庭中完成长程移动操作。 |
 | [embodied-pi_0_6](./embodied-pi_0_6.md) | 2025-11-19 | **π∗0.6 / RECAP**：用分布式 value function 将经验转成优势条件，结合自主 rollout 与人工纠错迭代提升真实机器人 VLA。 |
-| [embodied-pi_1](./embodied-pi_1.md) | 2026-12-16 | **π₁**：以动作监督训练视觉，联合预测动作与未来画面；执行时跳过视频生成，用分层推理把长任务计划细化到双臂动作。 |
+| [embodied-pi_1](./embodied-pi_1.md) | 2026-12-16 | **π₁**：沿一次真实操作拆解视觉与语言预训练、V/Q 质量条件和动作视频联合生成，追溯 CAIP、EgoLAP 与 MEM 怎样制造监督。 |
 | [embodied-midtrain](./embodied-midtrain.md) | 2026-04-21 | **EmbodiedMidtrain**：通过轻量分类器从 VLM 数据中筛选更接近 VLA 分布的数据，用中段训练提升机器人任务表现。 |
 | [embodied-galaxea_g_0_5](./embodied-galaxea_g_0_5.md) | 2026-06-01 | **Galaxea G0.5**：统一自回归 VLA，让单个 decoder 同时生成 CoT 和 action tokens，并通过 ActionCodec、visual memory 支持跨机器人控制。 |
 | [embodied-dyna_2](./embodied-dyna_2.md) | 2026-08 | **Dyna-2**：百万小时 egocentric human video 上的 World-Action Model，展示 human→robot transfer scaling law；视频 co-train 是跨 embodiment 主轴。 |
