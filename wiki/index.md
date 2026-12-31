@@ -30,6 +30,7 @@
 | [rl-test_time_gradient_guidance_flow_policies](./rl-test_time_gradient_guidance_flow_policies.md) | 2026-06 | 具身 | **Test-Time Gradient Guidance of Flow Policies in Reinforcement Learning**：在推理时用 Q 函数梯度引导 flow policy 的 denoising 过程，提高离线 RL 动作质量。 |
 | [rl-grpo_group_std_identity](./rl-grpo_group_std_identity.md) | 2026-06-30 | 大模型 | **Group-Standard-Deviation Identity**：对 binary reward 给出 GRPO 有限组更新、silent-group rate 与 group-size law，统一解释 Dr. GRPO 的去 std 和 DAPO 的动态重采样。 |
 | [rl-selfplay](./rl-selfplay.md) | — | 自动驾驶 | **GIGAFLOW / nuPlan self-play**：整理自动驾驶自我博弈、大规模仿真、优势过滤，以及 PDM-Hybrid、Diffusion-ES 等 nuPlan 方法对比。 |
+| [rl-environment-scale](./rl-environment-scale.md) | — | 自动驾驶 | **Environment Scaling for Closed-loop RL**：面向自动驾驶闭环 RL 的环境规模化方案；按推进顺序先复用外部编排场景打通 3DGS 渲染与一致性，再依次推进资产管理、场景编排、RSI 闭环、五层自动质检，最后在全链路走通后升级动态交互。 |
 
 ## On-Policy Distillation（OPD）
 
@@ -53,6 +54,7 @@
 
 | 论文 | 发布时间 | 摘要 |
 | --- | --- | --- |
+| [vision_generation-3dgs](./vision_generation-3dgs.md) | 2023-08 | **3D Gaussian Splatting（基础原理）**：从各向异性三维高斯核与 59 维参数出发，梳理 Tile-based 可微光栅化渲染管线、自适应密度控制训练闭环，以及面向自动驾驶闭环 RL 的几何与吞吐结论。 |
 | [world_model-generation_persist](./world_model-generation_persist.md) | 2026-03-03 | **Generation PERSIST**：每步更新动态 latent 3D world-frame，再按相机位姿投影并生成画面，使互动世界模型持续保存空间结构与屏外动态。 |
 | [vision_generation-fd_loss](./vision_generation-fd_loss.md) | 2026-04-29 | **Visual Generation FD Loss**：把 FD 从评价指标改造成后训练 loss，通过大样本统计和小 batch 梯度解耦，让一步生成模型在 FD / FID 上显著提升。 |
 
@@ -84,7 +86,9 @@
 | [embodied-astranomy](./embodied-astranomy.md) | 2026-10-14 | **Astranomy**：同一个 GPT-6 Astra 直控、持续交互或监督专用策略，对比相机标定、动作表示和交互历史对抓放成功率及耗时的影响。 |
 | [embodied-pear](./embodied-pear.md) | 2026-11-13 | **PEAR**：在仿真中由易到难地训练，把[整个回合的成败转成逐 token 的学习信号](./embodied-pear.md#只有最终的-0-和-1怎样教会模型中间几十步)，让模型学会在熟悉场景中按新目标改变动作。 |
 | [embodied-x_harness](./embodied-x_harness.md) | 2026-11-25 | **X-Harness**：让大模型提前写好并反复验证控制程序，机器人根据现场反馈自行检查和重试，卡住时再请大模型介入。 |
+| [embodied-roma](./embodied-roma.md) | 2026-11-30 | **RoMA（NTU S-Lab）**：用 VLM Coding Agent 零示范合成 5,000 个经反例验证的 SAPIEN 环境，结合数值相机标定射线算术、恢复分支 SFT 与 GRPO，实现跨 MuJoCo/Isaac Sim/真机零样本迁移并零显著损失通用智力。 |
 | [embodied-fast_rua](./embodied-fast_rua.md) | 2026-12-03 | **Fast-RUA**：用三维工具和短示范降低 RL 开销，把单轮决策缩短到一秒以内；[对比 PEAR 与 Astranomy](./embodied-fast_rua.md#5-核心消融为什么-rl-训练能省这么多算力)，区分训练算力、单次响应与整项任务耗时。 |
+| [embodied-ora](./embodied-ora.md) | 2026-12-15 | **Ora（Amazon FAR, ROMA）**：在 Qwen3.5-9B 词表新增 4,096 个 5-token FSQ 离散动作码，配合混合注意力选择性 KV 淘汰、Agentic DAgger、端到端 Dr. GRPO 与 DFlash2，在单条 1M-token 流中实现 30 Hz 双臂实时控制与推理。 |
 
 ## Action Policy
 

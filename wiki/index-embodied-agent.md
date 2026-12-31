@@ -9,7 +9,7 @@
 | 技术路线 | 核心研究问题 | 代表工作 |
 | --- | --- | --- |
 | [Harness Engineering](#harness-engineering) | 固定模型，工具与系统设计能把能力提升到什么程度？ | Astranomy、OpenRUA、JustRUA、AMP1、uni-robot-agent、X-Harness、Skydive |
-| [Native Robot Intelligence](#native-robot-intelligence) | 如何通过后训练让模型获得可迁移的机器人操作能力？ | PEAR、Neso、Fast-RUA、Unified-RUA |
+| [Native Robot Intelligence](#native-robot-intelligence) | 如何通过后训练让模型获得可迁移的机器人操作能力？ | PEAR、Neso、Fast-RUA、Unified-RUA、Ora |
 | [Self-Improving Agent](#self-improving-agent) | 不更新权重，Agent 能否利用执行反馈持续改进自身？ | Robota-RSI |
 | [Inference & System Scaling](#inference--system-scaling) | 如何在保持任务成功率的同时，降低决策延迟和计算成本？ | SpecRUA、RUAcc-3D、Fast-RUA |
 
@@ -21,10 +21,10 @@
 | 优先级 | 调研方向 | 核心假设 | 代表论文 |
 |---|---|---|---|
 | **P0** | 原生 Agent 闭环 RL | 物理交互可以进一步激发模型智能 | PEAR、Neso |
-| **P0** | 大模型生成仿真环境（Environment Scaling） | 大模型可以自主构建闭环训练环境，通过扩大环境规模提升智能 | RoMA、RoboGen |
+| **P0** | 大模型生成仿真环境（Environment Scaling） | 大模型可以自主构建闭环训练环境，通过扩大环境规模提升智能 | [RoMA](./embodied-roma.md)、RoboGen |
 | **P0** | 通用大模型＋工具 | 大模型已有的智能可以解决大量操作问题 | JustRUA、Fast-RUA |
 | **P0** | VLM＋已有 VLA 协同 | 通用推理能力可以补足现有运动策略 | X-Harness |
-| **P1** | 推理与动作统一建模 | 一个模型可以兼顾推理和实时控制 | Unified-RUA |
+| **P1** | 推理与动作统一建模 | 一个模型可以兼顾推理和实时控制 | Unified-RUA、Ora |
 | **P1** | Agent 自主进化 | 环境反馈可以持续改善工具和技能 | Robota-RSI |
 
 # Benchmark 与评估方法
@@ -60,9 +60,11 @@
 | 阅读状态 | 论文 / 资料 | 首次公开 | 重点看什么 | 优先级 |
 | --- | --- | --- | --- | --- |
 | ✅ [已读](./embodied-pear.md) | [PEAR](https://arxiv.org/abs/2611.18562) | 2026-11-13 | 不给示范，只靠仿真试错学控臂 | P0 |
+| ✅ [已读](./embodied-roma.md) | [RoMA（NTU S-Lab）](https://arxiv.org/abs/2611.41797) | 2026-11-30 | Coding Agent 合成 5,000 个带反例校验 `check()` 的环境，加标定射线算术怎样零样本跨引擎/真机并快 PEAR 8.9×？ | P0 |
 | ✅ [已读](./embodied-fast_rua.md) | [Fast-RUA](https://arxiv.org/abs/2612.06021) | 2026-12-03 | 三维工具和短示范各省了多少算力？单轮决策快，整项任务也快吗？ | P0 |
 | ⬜ 待读 | [Neso](https://arxiv.org/abs/2612.02557) | 2026-12-01 | 用中间进度训练，再把能力蒸馏到 4B | P0 |
 | ⬜ 待读 | [Unified-RUA](https://arxiv.org/abs/2612.16356) | 2026-12-10 | 同一模型何时推理、何时直接生成轨迹？ | P1 |
+| ✅ [已读](./embodied-ora.md) | [Ora（Amazon FAR）](https://ora-omni.github.io/) | 2026-12-15 | 不外挂动作专家、不调工具，5 个 FSQ 离散 token + 混合注意力 KV 淘汰 + Dr. GRPO 怎样把推理与 30 Hz 双臂控制放进同一条 1M 流？ | P0 |
 
 ## Self-Improving Agent
 
@@ -106,7 +108,8 @@
 | 经验积累 | PEAR × Robota-RSI | 经验存入权重或写成程序，哪种方式更容易迁移？ |
 | 调用时机 | [Fast-RUA](./embodied-fast_rua.md) × [X-Harness](./embodied-x_harness.md#卡住再问为什么有时比一直问更划算) | 每轮快速生成短程序，还是复用已有程序、失败后再问？ |
 | 实时性 | Fast-RUA × SpecRUA | 缩短推理与并行执行，分别能减少哪部分延迟？ |
-| 架构选择 | Harness VLA × Unified-RUA | 推理与动作生成应该分层协作，还是由同一模型完成？ |
+| 架构选择 | Harness VLA × Unified-RUA × [Ora](./embodied-ora.md) | 推理与动作应该分层协作、切模式生成，还是直接放进同一条离散动作—推理 Token 流做端到端 RL？ |
+| 环境规模与几何迁移 | [PEAR](./embodied-pear.md) × [RoMA](./embodied-roma.md) | 手写仿真学隐式像素比例，还是 Coding Agent 批量合成可验证环境 + 显式相机标定射线算术？ |
 
 **会用工具，不等于会少想。** [PEAR](./embodied-pear.md#每一步都要长推理能不能少想一点) 直接降低推理预算，成功率明显下降。[Fast-RUA 的消融](./embodied-fast_rua.md#5-核心消融为什么-rl-训练能省这么多算力)显示，加上几何工具后直接做 RL，模型仍然每轮写四千多个 token；先学简短示范再试错，每轮只需约一百个。
 

@@ -874,3 +874,38 @@
 
 - 通过局部编辑重组 `wiki/embodied-pi_1.md` 第 1 节：补全四类数据源的“输入 → 监督输出”、对应训练的网络模块（ViT / 8B 主干 / Generation Expert / Value Expert）及公开前作量级参考。
 - 新增“4 类数据源 × 5 类监督任务”对应矩阵，并在第 1.3 节写清任务级 Plan & Object Memory 的两层 GT 构造（人类标注子任务 $l_{0:T}$ 与成败底座 + 离线 LLM/VLM 压缩合成）。
+
+## [2026-12-25] 论文精读 | Amazon FAR Ora（ROMA）实时长上下文原生动作模型
+
+- 拉取远端 `origin/main` 最新改动（`bf90312..735825f`）。
+- 依据 Amazon FAR 官方在线报告页（`https://ora-omni.github.io/`）、Apache 2.0 开源代码（`amazon-far/ora`，核验 `fsq_action.py` / `fsq/quantizer.py` / `eviction.py`）与官方 `timing.json` 日志，新增 `wiki/embodied-ora.md`（注明技术报告 PDF、训练与 RL 代码尚为 `coming soon`，未找到公开接收信息；并与 UCSD Hao AI Lab 的同名工具框架 ORA 作明确区分）。
+- 完整拆解固定 5-token $\mu$-law FSQ（`levels=(8,8,8,8)`，60 bits）、167 ms 前瞻延迟补偿、Qwen3.5-9B 混合注意力（24 层 GDN + 8 层 Full-Attn）训练—推理同构 KV 淘汰、Agentic DAgger、1.5M 序列 Megatron Mid-Training（含 10% Action-History Masking）、端到端 Dr. GRPO（29 项 ABC 45.3%→72.6%，104 项 20.2%→46.3%）及 9 项通用 VLM 保持与早停退化诊断。
+- 拉取 4 张官方真机实拍图至 `wiki/assets/`（`ora_fig1_real_bimanual.jpg`、`ora_fig2_bread_tongs.jpg`、`ora_fig3_outdoor_yam.jpg`、`ora_fig4_stack_recovery.jpg`），同步更新 `wiki/index.md` 与 `wiki/index-embodied-agent.md`。
+
+## [2026-12-25] 补图 | 截取 Ora 官方项目页 7 张交互式方法架构与实验原图
+
+- 通过本地无头 Chrome（2× 高清渲染）截取 `https://ora-omni.github.io/` 上 7 张交互式官方原图（去除英文 `<figcaption>` 段落说明）并保存至 `wiki/assets/`：`ora_fig_arch.png`（单流自回归架构）、`ora_fig_timing.png`（167 ms 前瞻延迟补偿时序）、`ora_fig_cache.png`（两级记忆与 KV 淘汰曲线）、`ora_fig_data.png`（训练数据构成）、`ora_fig_rl_gains.png`（RL 前后 29 项 ABC 成功率）、`ora_fig_rl_behavior.png`（30 Hz Token 流行为迁移）与 `ora_fig_speed.png`（B200 BF16 延迟分布）。
+- 通过局部编辑将 7 张官方原图嵌入 `wiki/embodied-ora.md` 对应方法与实验章节，替换原方法总览 Mermaid 占位图并统一编号为 Fig.1–Fig.11。
+
+## [2026-12-31] 整理 | 精炼 Environment Scaling for Closed-loop RL 方案页并入库
+
+- 精简重构 `wiki/rl-environment-scale.md`（533 行 → 结论导向精炼版）：去除第一人称对话口吻（“我会/我建议/你们”等）与 URL 中的 `utm_source=chatgpt.com` 参数，修正缺失章节号，补全页末 `## 索引信息` 并链接站内 `[PEAR](./embodied-pear.md)` 与 `[OAT](./action_policy-oat.md)`。
+- 保留全部核心技术结论：3DGS+Mesh+可选 Diffusion 组合、六大核心链路（资产管理、NuRec+GS-LiDAR 吞吐与多传感器一致性、RoMA 式场景编排、L2 Reactive 交互、五层自动质检、RSI 闭环）、A–G 仿真一致性验证、6 项 P0/P1 调研清单与首阶段分工/三大实验/四大指标。
+- 同步将 `rl-environment-scale` 收录至 `wiki/index.md`（`强化学习` 分类，`域: 自动驾驶`）。
+
+## [2026-12-31] 论文精读 | RoMA（NTU S-Lab）基于环境规模化的零样本 VLM 机器人策略
+
+- 下载并通读 `raw/roma.pdf`（`arXiv:2611.41797v1`, 26 页, 2026-11-30），按 `read_raw.md` 新规范（原图优先 + 方法总览含训练过程表）新建 `wiki/embodied-roma.md`（并与 Amazon FAR 的 `embodied-ora.md` 做同名区分）。
+- 完整解析 Coding Agent 合成 5,000 个 SAPIEN 环境（五件套单文件程序 + 起始/目标/反例三重校验 `check()`）、Eq. (1) 标定射线方程与腕部闭环精修（抓握中位误差 0.7 cm）、单帧+`NOTES`+多动作原语、恢复分支 SFT + 20 步 GRPO（冻结 ViT + 自生成 QA 共训）、100→5,000 环境缩放曲线（$R^2=0.98$, +45.0 pt）、LIBERO-Pro / RoboLab-120 / 真机 PiPER+Pika 零样本迁移、2×H100 延迟对比（快 PEAR 8.9×）与 7 项通用配对保持及暗光鲁棒性。
+- 从 PDF 高分辨率裁取 8 张无英文 caption 原图至 `wiki/assets/`（`roma_fig1_overview.png`、`roma_fig3_check_pipeline.png`、`roma_fig4_envs_mosaic.png`、`roma_fig5_ray_math.png`、`roma_fig7_env_scaling.png`、`roma_fig10_calibrated_rays.png`、`roma_fig11_real_robot.png`、`roma_fig12_dim_light.png`）并逐张视觉核验。
+- 同步更新 `wiki/index.md`、`wiki/index-embodied-agent.md` 与 `wiki/rl-environment-scale.md` 交叉链接。
+
+## [2026-12-31] 新增笔记 | 3DGS 基础原理与 Tile-based 渲染管线
+
+- 新增 `wiki/vision_generation-3dgs.md`：整理 3DGS 作为闭环 RL 环境规模化底座的基础原理，去除对话口吻与追踪参数，统一为 Obsidian MathJax 公式，补充完整的 6 步 **Tile-based 可微光栅化渲染生成图片逻辑**（视锥裁剪 → 3D→2D 投影与 $3\sigma$ 包围盒 → SH 求值 → $16\times 16$ Tile 深度排序 → 逐像素 Alpha Compositing → 透射率早停与反向重放），并关联 `wiki/rl-environment-scale.md`。
+- 同步收录至 `wiki/index.md` 的 `生成世界模型` 大类（按发布时间 `2023-08` 置顶）。
+
+## [2026-12-31] 补图 | 裁入 3DGS 原始论文（SIGGRAPH 2023）5 张核心原图
+
+- 下载 `raw/3dgs.pdf`（`arXiv:2308.04079`，14 页）并高分辨率（300 DPI）裁取 5 张无英文 caption 原图至 `wiki/assets/`：`3dgs_fig2_pipeline.png`（整体优化与光栅化主流程）、`3dgs_fig3_gaussians_vis.png`（缩小 60% 的各向异性高斯核可视化）、`3dgs_fig4_clone_split.png`（Clone/Split 自适应密度控制）、`3dgs_fig10_anisotropy.png`（各向异性 vs 各向同性消融）与 `3dgs_fig12_novel_view.png`（少重叠新视角伪影）。
+- 通过局部编辑嵌入 `wiki/vision_generation-3dgs.md` 对应章节，替换训练流程 Mermaid 占位图并配中文图注。
